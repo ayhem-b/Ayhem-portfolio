@@ -15,12 +15,11 @@ index.html          page content
 css/style.css       all styles
 js/i18n.js          FR / EN / AR translations + language switcher (French is the default)
 js/main.js          HMI readout animation + quote form (opens a prefilled email)
+js/machines3d/      interactive 3D industrial machines (6-DOF arm, Delta + Vision, Tensile rig + live HMI, Exploded View & CAD X-Ray)
 assets/video/       work-in-progress reel (H.264 MP4)
 assets/images/      project and workshop photos (resized, metadata stripped)
 assets/favicon.svg
 ```
-
-`.
 
 ## License
 
