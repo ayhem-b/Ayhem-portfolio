@@ -118,29 +118,36 @@ export function createMachineEngine(host, callbacks = {}) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.domElement.style.display = 'block';
+  renderer.domElement.style.width = '100%';
+  renderer.domElement.style.height = '100%';
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
 
   /* ---- procedural studio environment map for realistic metallic reflections ---- */
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x161D22);
-  const addPanel = (color, intensity, pos, size, rot = [0, 0, 0]) => {
-    const p = new THREE.Mesh(
-      new THREE.PlaneGeometry(size[0], size[1]),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide })
-    );
-    p.position.set(...pos);
-    p.rotation.set(...rot);
-    envScene.add(p);
-  };
-  addPanel(0xFFF6EA, 3.0, [0, 7, 1], [10, 6], [Math.PI / 2, 0, 0]);       // overhead softbox
-  addPanel(0x6CE0F5, 2.2, [-7, 3, -4], [7, 5], [0, Math.PI / 3, 0]);     // cyan CAD rim
-  addPanel(0xFF9C52, 1.8, [7, 2.5, 4], [6, 4], [0, -Math.PI / 3, 0]);    // warm industrial fill
-  addPanel(0x283238, 1.0, [0, -5, 0], [14, 14], [-Math.PI / 2, 0, 0]);   // floor bounce
-  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-  pmrem.dispose();
+  try {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x161D22);
+    const addPanel = (color, intensity, pos, size, rot = [0, 0, 0]) => {
+      const p = new THREE.Mesh(
+        new THREE.PlaneGeometry(size[0], size[1]),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide })
+      );
+      p.position.set(...pos);
+      p.rotation.set(...rot);
+      envScene.add(p);
+    };
+    addPanel(0xFFF6EA, 3.0, [0, 7, 1], [10, 6], [Math.PI / 2, 0, 0]);       // overhead softbox
+    addPanel(0x6CE0F5, 2.2, [-7, 3, -4], [7, 5], [0, Math.PI / 3, 0]);     // cyan CAD rim
+    addPanel(0xFF9C52, 1.8, [7, 2.5, 4], [6, 4], [0, -Math.PI / 3, 0]);    // warm industrial fill
+    addPanel(0x283238, 1.0, [0, -5, 0], [14, 14], [-Math.PI / 2, 0, 0]);   // floor bounce
+    scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+    pmrem.dispose();
+  } catch (e) {
+    // Graceful fallback to direct studio lights if a browser restricts float FBOs.
+  }
 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.08, 60);
   camera.position.set(3.2, 2.3, 3.8);
@@ -430,7 +437,7 @@ export function createMachineEngine(host, callbacks = {}) {
   /* ---- Resize & visibility ---- */
   function resize() {
     const w = host.clientWidth;
-    const h = host.clientHeight;
+    const h = host.clientHeight || 480;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -438,6 +445,7 @@ export function createMachineEngine(host, callbacks = {}) {
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host);
+  window.addEventListener('load', resize);
   resize();
 
   let onScreen = true;
