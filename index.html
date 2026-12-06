@@ -45,6 +45,7 @@
     <nav>
       <div class="logo">AYHEM<span>.</span>BELKHAMSA</div>
       <ul class="navlinks">
+        <li><a href="#machines3d" data-i18n="nav.machines">Machines 3D</a></li>
         <li><a href="#gallery" data-i18n="nav.work">Réalisations</a></li>
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#log" data-i18n="nav.log">Projets</a></li>
@@ -85,12 +86,13 @@
           <p class="trust-line" data-i18n="hero.trust">Indépendant — vous parlez directement à l'ingénieur qui diagnostique votre ligne, chiffre le travail et le réalise. Pas d'intermédiaire commercial.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#contact" data-i18n="hero.cta1">Demander un devis ↗</a>
+            <a class="btn btn-ghost" href="#machines3d" data-i18n="hero.cta3">Banc de machines 3D ↓</a>
             <a class="btn btn-ghost" href="#gallery" data-i18n="hero.cta2">Voir les réalisations ↓</a>
           </div>
         </div>
 
         <div class="frame hmi">
-          <div class="hmi-head"><span><span class="dot"></span> <span data-i18n="hmi.head">IHM — ÉTAT EN DIRECT</span></span><span>REV.03</span></div>
+          <div class="hmi-head"><span><span class="dot"></span> <span data-i18n="hmi.head">IHM — ÉTAT EN DIRECT</span></span><span>REV.04</span></div>
           <div class="hmi-body">
             <div class="hmi-readout" id="readout" data-i18n="hmi.init">INITIALISATION…</div>
             <div class="hmi-rows">
@@ -107,13 +109,234 @@
 
   <div class="ticker" aria-label="Platforms and affiliations"><div class="ticker-track"><div class="ticker-set"><span>Mitsubishi FX</span><b>◆</b><span>Siemens S7</span><b>◆</b><span>Yaskawa</span><b>◆</b><span>Coolmay</span><b>◆</b><span>NVIDIA Jetson</span><b>◆</b><span>C# / .NET</span><b>◆</b><span>Python</span><b>◆</b><span>Modbus</span><b>◆</b><span>Polytechnique Internationale</span><b>◆</b><span>ISET Bizerte</span><b>◆</b></div><div class="ticker-set" aria-hidden="true"><span>Mitsubishi FX</span><b>◆</b><span>Siemens S7</span><b>◆</b><span>Yaskawa</span><b>◆</b><span>Coolmay</span><b>◆</b><span>NVIDIA Jetson</span><b>◆</b><span>C# / .NET</span><b>◆</b><span>Python</span><b>◆</b><span>Modbus</span><b>◆</b><span>Polytechnique Internationale</span><b>◆</b><span>ISET Bizerte</span><b>◆</b></div></div></div>
 
+  <section id="machines3d" class="m3d-section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title" data-i18n="sec.m3d">Atelier 3D — Machines interactives</h2>
+        <div class="sec-rule"></div>
+      </div>
+      <p class="sec-desc" data-i18n="m3d.desc">Inspectez trois systèmes représentatifs en 3D temps réel : cinématique 6 axes, tri haute cadence Delta + Vision, et banc de traction avec IHM en direct. Activez la vue éclatée ou le mode rayons X CAO pour voir l'architecture interne.</p>
+
+      <div class="m3d-bay frame">
+        <div class="m3d-tabs" role="tablist" aria-label="Sélection de machine 3D" data-i18n-label="m3d.tabs.label">
+          <button type="button" class="m3d-tab active" role="tab" aria-selected="true" data-machine-tab="arm">
+            <span class="m3d-tab-num mono">01</span>
+            <span class="m3d-tab-main">
+              <strong data-i18n="m3d.tab.arm">Bras articulé 6 axes</strong>
+              <small class="mono" data-i18n="m3d.tab.arm.sub">WO‑004 · Cinématique &amp; effort</small>
+            </span>
+          </button>
+          <button type="button" class="m3d-tab" role="tab" aria-selected="false" data-machine-tab="delta">
+            <span class="m3d-tab-num mono">02</span>
+            <span class="m3d-tab-main">
+              <strong data-i18n="m3d.tab.delta">Cellule Delta + Vision</strong>
+              <small class="mono" data-i18n="m3d.tab.delta.sub">WO‑003 · Jetson VLA · PWM</small>
+            </span>
+          </button>
+          <button type="button" class="m3d-tab" role="tab" aria-selected="false" data-machine-tab="tensile">
+            <span class="m3d-tab-num mono">03</span>
+            <span class="m3d-tab-main">
+              <strong data-i18n="m3d.tab.tensile">Banc de traction + IHM</strong>
+              <small class="mono" data-i18n="m3d.tab.tensile.sub">WO‑002 · Cellule 10 kN · C#</small>
+            </span>
+          </button>
+        </div>
+
+        <div class="m3d-stage">
+          <div class="m3d-vp-col">
+            <div class="m3d-viewport" id="m3dViewport" role="region" aria-label="Visionneuse 3D interactive de machines industrielles" data-i18n-label="m3d.vp.label">
+              <div class="m3d-hud-top">
+                <span class="m3d-badge mono" id="m3dBadgeCode">WO-004 // 6-DOF ARM</span>
+                <span class="m3d-badge m3d-badge-mode mono" id="m3dBadgeMode">LIVE RUN</span>
+              </div>
+
+              <aside class="m3d-part-card" id="m3dPartCard" hidden>
+                <div class="m3d-part-head">
+                  <span class="mono m3d-part-code" id="m3dPartCode">J2-DRV</span>
+                  <button type="button" class="m3d-part-close" id="m3dPartClose" aria-label="Fermer" data-i18n-label="m3d.close">×</button>
+                </div>
+                <strong class="m3d-part-name" id="m3dPartName"></strong>
+                <p class="m3d-part-spec" id="m3dPartSpec"></p>
+              </aside>
+
+              <div class="m3d-hud-hint mono" data-i18n="m3d.hint">Glisser : orbite · Molette : zoom · Cliquer une pièce : inspecter</div>
+            </div>
+
+            <div class="m3d-toolbar">
+              <div class="m3d-tool-group">
+                <button type="button" class="m3d-btn" id="m3dExplodeBtn" aria-pressed="false" title="E">
+                  <span class="m3d-ico" aria-hidden="true">❖</span>
+                  <span data-i18n="m3d.explode">Vue éclatée</span>
+                  <kbd class="mono">E</kbd>
+                </button>
+                <label class="m3d-slider-wrap" for="m3dExplodeRange">
+                  <input type="range" id="m3dExplodeRange" min="0" max="100" value="0" aria-label="Pourcentage de vue éclatée" data-i18n-label="m3d.explode.range">
+                  <span class="mono m3d-slider-val" id="m3dExplodeVal">0%</span>
+                </label>
+              </div>
+
+              <div class="m3d-tool-group">
+                <button type="button" class="m3d-btn m3d-btn-xray" id="m3dXrayBtn" aria-pressed="false" title="X">
+                  <span class="m3d-ico" aria-hidden="true">◈</span>
+                  <span data-i18n="m3d.xray">Rayons X CAO</span>
+                  <kbd class="mono">X</kbd>
+                </button>
+                <button type="button" class="m3d-btn" id="m3dPlayBtn" aria-pressed="true">
+                  <span class="m3d-ico" aria-hidden="true">⏯</span>
+                  <span data-play-label data-i18n="m3d.pause">Pause</span>
+                </button>
+              </div>
+
+              <div class="m3d-tool-group m3d-cam-group" role="group" aria-label="Vues caméra" data-i18n-label="m3d.cam.label">
+                <button type="button" class="m3d-cam-btn mono" data-cam-preset="iso" title="R">ISO</button>
+                <button type="button" class="m3d-cam-btn mono" data-cam-preset="front" data-i18n="m3d.cam.front">FACE</button>
+                <button type="button" class="m3d-cam-btn mono" data-cam-preset="top" data-i18n="m3d.cam.top">DESSUS</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="m3d-hmi-col" aria-label="Console IHM en direct" data-i18n-label="m3d.hmi.label">
+            <!-- ===== HMI PANE 1: 6-DOF ARM ===== -->
+            <div class="m3d-hmi-pane" data-hmi-pane="arm">
+              <div class="m3d-hmi-head">
+                <span><span class="dot"></span> <span data-i18n="m3d.arm.hmi">CONTRÔLEUR 6 AXES</span></span>
+                <span class="mono">TCP LIVE</span>
+              </div>
+
+              <div class="m3d-hmi-block">
+                <div class="m3d-k mono" data-i18n="m3d.arm.program">Programme actif</div>
+                <div class="m3d-seg">
+                  <button type="button" class="m3d-seg-btn is-active" data-arm-mode="pickplace" data-i18n="m3d.arm.m1">Pick &amp; Place</button>
+                  <button type="button" class="m3d-seg-btn" data-arm-mode="weld" data-i18n="m3d.arm.m2">Trajectoire</button>
+                  <button type="button" class="m3d-seg-btn" data-arm-mode="cobot" data-i18n="m3d.arm.m3">Cobot sûr</button>
+                </div>
+              </div>
+
+              <div class="m3d-hmi-block">
+                <div class="m3d-k mono" data-i18n="m3d.arm.joints">Angles articulaires (J1–J6)</div>
+                <div class="m3d-joints">
+                  <div class="m3d-jrow"><span class="mono">J1</span><div class="m3d-jbar"><i id="armJ1Bar"></i></div><span class="mono" id="armJ1Val">0.0°</span></div>
+                  <div class="m3d-jrow"><span class="mono">J2</span><div class="m3d-jbar"><i id="armJ2Bar"></i></div><span class="mono" id="armJ2Val">0.0°</span></div>
+                  <div class="m3d-jrow"><span class="mono">J3</span><div class="m3d-jbar"><i id="armJ3Bar"></i></div><span class="mono" id="armJ3Val">0.0°</span></div>
+                  <div class="m3d-jrow"><span class="mono">J4</span><div class="m3d-jbar"><i id="armJ4Bar"></i></div><span class="mono" id="armJ4Val">0.0°</span></div>
+                  <div class="m3d-jrow"><span class="mono">J5</span><div class="m3d-jbar"><i id="armJ5Bar"></i></div><span class="mono" id="armJ5Val">0.0°</span></div>
+                  <div class="m3d-jrow"><span class="mono">J6</span><div class="m3d-jbar"><i id="armJ6Bar"></i></div><span class="mono" id="armJ6Val">0.0°</span></div>
+                </div>
+              </div>
+
+              <div class="m3d-hmi-block m3d-kv-list">
+                <div class="m3d-kv"><span data-i18n="m3d.arm.tcp">Position TCP (mm)</span><strong class="mono" id="armTcpVal">X:0 Y:0 Z:0</strong></div>
+                <div class="m3d-kv"><span data-i18n="m3d.arm.force">Effort capteur FT</span><strong class="mono" id="armForceVal">0.0 / 35 N</strong></div>
+                <div class="m3d-kv"><span data-i18n="m3d.arm.grip">Pince servo</span><strong class="mono m3d-pill" id="armGripState">OPEN</strong></div>
+              </div>
+
+              <div class="m3d-hmi-block">
+                <div class="m3d-kv">
+                  <label for="armSpeed" data-i18n="m3d.arm.speed">Vitesse sécurité</label>
+                  <strong class="mono" id="armSpeedVal">100%</strong>
+                </div>
+                <input type="range" id="armSpeed" class="m3d-range" min="25" max="150" value="100">
+                <button type="button" class="m3d-act-btn" id="armGripBtn" data-i18n="m3d.arm.gripbtn">Actionner la pince</button>
+              </div>
+            </div>
+
+            <!-- ===== HMI PANE 2: DELTA + VISION CELL ===== -->
+            <div class="m3d-hmi-pane" data-hmi-pane="delta" hidden>
+              <div class="m3d-hmi-head">
+                <span><span class="dot"></span> <span data-i18n="m3d.delta.hmi">VISION JETSON · DELTA</span></span>
+                <span class="mono">120 FPS</span>
+              </div>
+
+              <div class="m3d-hmi-block">
+                <div class="m3d-k mono" data-i18n="m3d.delta.feed">Flux caméra GigE en direct</div>
+                <canvas id="deltaVisionCanvas" class="m3d-canvas" width="290" height="148"></canvas>
+              </div>
+
+              <div class="m3d-kpi-grid">
+                <div class="m3d-kpi">
+                  <span class="mono" data-i18n="m3d.delta.ok">CONFORMES</span>
+                  <strong class="mono is-green" id="deltaOkVal">14</strong>
+                </div>
+                <div class="m3d-kpi">
+                  <span class="mono" data-i18n="m3d.delta.rej">REJETÉES</span>
+                  <strong class="mono is-orange" id="deltaRejVal">4</strong>
+                </div>
+              </div>
+
+              <div class="m3d-hmi-block m3d-kv-list">
+                <div class="m3d-kv"><span data-i18n="m3d.delta.rate">Cadence tri</span><strong class="mono" id="deltaPpmVal">70 PPM</strong></div>
+                <div class="m3d-kv"><span data-i18n="m3d.delta.pwm">Rapport PWM M1–M3</span><strong class="mono" id="deltaPwmVal">50% · 50% · 50%</strong></div>
+                <div class="m3d-kv"><span data-i18n="m3d.delta.vac">Ventouse vide</span><strong class="mono m3d-pill" id="deltaVacVal">STANDBY</strong></div>
+              </div>
+
+              <div class="m3d-hmi-block">
+                <div class="m3d-kv">
+                  <label for="deltaSpeed" data-i18n="m3d.delta.speed">Vitesse convoyeur</label>
+                  <strong class="mono" id="deltaSpeedVal">0.42 m/s</strong>
+                </div>
+                <input type="range" id="deltaSpeed" class="m3d-range" min="15" max="85" value="42">
+                <button type="button" class="m3d-act-btn is-accent" id="deltaDefectBtn" data-i18n="m3d.delta.inject">+ Injecter une pièce défectueuse</button>
+              </div>
+            </div>
+
+            <!-- ===== HMI PANE 3: TENSILE RIG + LIVE HMI ===== -->
+            <div class="m3d-hmi-pane" data-hmi-pane="tensile" hidden>
+              <div class="m3d-hmi-head">
+                <span><span class="dot"></span> <span data-i18n="m3d.ten.hmi">IHM TRACTION C# WINFORMS</span></span>
+                <span class="mono" id="tenStateVal" data-state="LOADING">LOADING</span>
+              </div>
+
+              <div class="m3d-hmi-block">
+                <div class="m3d-k mono" data-i18n="m3d.ten.chart">Courbe Effort (kN) / Allongement (mm)</div>
+                <canvas id="tensileChartCanvas" class="m3d-canvas" width="290" height="152"></canvas>
+              </div>
+
+              <div class="m3d-kpi-grid">
+                <div class="m3d-kpi">
+                  <span class="mono" data-i18n="m3d.ten.force">FORCE</span>
+                  <strong class="mono is-cyan" id="tenForceVal">0.00 kN</strong>
+                </div>
+                <div class="m3d-kpi">
+                  <span class="mono" data-i18n="m3d.ten.elong">ALLONGEMENT</span>
+                  <strong class="mono" id="tenElongVal">0.00 mm</strong>
+                </div>
+                <div class="m3d-kpi">
+                  <span class="mono" data-i18n="m3d.ten.stress">CONTRAINTE</span>
+                  <strong class="mono" id="tenStressVal">0 MPa</strong>
+                </div>
+                <div class="m3d-kpi">
+                  <span class="mono" data-i18n="m3d.ten.peak">PIC UTS</span>
+                  <strong class="mono is-orange" id="tenPeakVal">0.00 kN</strong>
+                </div>
+              </div>
+
+              <div class="m3d-hmi-block">
+                <div class="m3d-k mono" data-i18n="m3d.ten.mat">Éprouvette matériau</div>
+                <div class="m3d-seg">
+                  <button type="button" class="m3d-seg-btn is-active" data-ten-mat="steel">S235</button>
+                  <button type="button" class="m3d-seg-btn" data-ten-mat="alu">AL 6061</button>
+                  <button type="button" class="m3d-seg-btn" data-ten-mat="hdpe">HDPE</button>
+                </div>
+                <div class="m3d-btn-row">
+                  <button type="button" class="m3d-act-btn is-accent" id="tenNewBtn" data-i18n="m3d.ten.new">Nouvel essai</button>
+                  <button type="button" class="m3d-act-btn is-danger" id="tenEstopBtn" data-i18n="m3d.ten.estop">Arrêt U.</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="gallery" class="has-bgvideo">
     <div class="bg-video" aria-hidden="true">
       <video src="assets/video/vision-inspection-reel.mp4" poster="assets/images/vision-inspection-reel-poster.jpg" autoplay muted loop playsinline preload="metadata" disablepictureinpicture tabindex="-1"></video>
     </div>
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">01</span>
+        <span class="sec-num">02</span>
         <h2 class="sec-title" data-i18n="sec.work">Réalisations</h2>
         <div class="sec-rule"></div>
       </div>
@@ -139,7 +362,7 @@
   <section id="services">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">02</span>
+        <span class="sec-num">03</span>
         <h2 class="sec-title" data-i18n="sec.services">Services</h2>
         <div class="sec-rule"></div>
       </div>
@@ -176,7 +399,7 @@
   <section id="capabilities">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">03</span>
+        <span class="sec-num">04</span>
         <h2 class="sec-title" data-i18n="sec.caps">Compétences</h2>
         <div class="sec-rule"></div>
       </div>
@@ -208,7 +431,7 @@
   <section id="log">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">04</span>
+        <span class="sec-num">05</span>
         <h2 class="sec-title" data-i18n="sec.log">Journal de projets</h2>
         <div class="sec-rule"></div>
       </div>
@@ -230,7 +453,10 @@
         <div class="ticket-head">
           <span class="ticket-id mono">WO‑002</span>
           <span class="ticket-title" data-i18n="wo2.title">Banc d'essai de traction des matériaux</span>
-          <span class="ticket-status" data-i18n="wo2.status">Construit</span>
+          <div class="ticket-actions">
+            <a href="#machines3d" class="ticket-3d-btn mono" data-open-machine="tensile" data-i18n="wo.view3d">Inspecter en 3D ↑</a>
+            <span class="ticket-status" data-i18n="wo2.status">Construit</span>
+          </div>
         </div>
         <div class="ticket-media">
           <figure><img src="assets/images/tensile-rig-finished.jpg" alt="Banc d'essai de traction terminé avec son coffret de commande" data-i18n-alt="gal.1.alt" loading="lazy"><figcaption data-i18n="wo2.m1">Banc terminé &amp; coffret de commande</figcaption></figure>
@@ -248,7 +474,10 @@
         <div class="ticket-head">
           <span class="ticket-id mono">WO‑003</span>
           <span class="ticket-title" data-i18n="wo3.title">Système de tri par robot Delta piloté par VLA</span>
-          <span class="ticket-status" data-i18n="wo3.status">Déployé</span>
+          <div class="ticket-actions">
+            <a href="#machines3d" class="ticket-3d-btn mono" data-open-machine="delta" data-i18n="wo.view3d">Inspecter en 3D ↑</a>
+            <span class="ticket-status" data-i18n="wo3.status">Déployé</span>
+          </div>
         </div>
         <div class="ticket-body">
           <div class="field"><label data-i18n="f.scope">Périmètre</label><p data-i18n="wo3.scope">Conception d'une boucle de tri par IA embarquée sur NVIDIA Jetson exécutant le traitement de vision en temps réel.</p></div>
@@ -261,7 +490,10 @@
         <div class="ticket-head">
           <span class="ticket-id mono">WO‑004</span>
           <span class="ticket-title" data-i18n="wo4.title">Calibration cinématique 6 axes &amp; interaction sûre</span>
-          <span class="ticket-status" data-i18n="wo4.status">Réglé</span>
+          <div class="ticket-actions">
+            <a href="#machines3d" class="ticket-3d-btn mono" data-open-machine="arm" data-i18n="wo.view3d">Inspecter en 3D ↑</a>
+            <span class="ticket-status" data-i18n="wo4.status">Réglé</span>
+          </div>
         </div>
         <div class="ticket-body">
           <div class="field"><label data-i18n="f.scope">Périmètre</label><p data-i18n="wo4.scope">Réglage fin des limites de retour d'effort, des vitesses de sécurité et des trajectoires sur des bras robotisés 6 axes.</p></div>
@@ -301,7 +533,7 @@
   <section id="process">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">05</span>
+        <span class="sec-num">06</span>
         <h2 class="sec-title" data-i18n="sec.process">Notre méthode</h2>
         <div class="sec-rule"></div>
       </div>
@@ -343,7 +575,7 @@
   <section id="diagnostics">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">06</span>
+        <span class="sec-num">07</span>
         <h2 class="sec-title" data-i18n="sec.diag">Diagnostic &amp; réparation</h2>
         <div class="sec-rule"></div>
       </div>
@@ -358,7 +590,7 @@
   <section id="offduty-section">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-num">07</span>
+        <span class="sec-num">08</span>
         <h2 class="sec-title" data-i18n="sec.off">Hors du travail</h2>
         <div class="sec-rule"></div>
       </div>
@@ -428,7 +660,11 @@
   <img id="lbImg" alt="">
   <p id="lbCap"></p>
 </div>
+<script type="importmap">
+  { "imports": { "three": "./plc-lab/vendor/three/three.module.min.js", "three/addons/": "./plc-lab/vendor/three/" } }
+</script>
 <script src="js/i18n.js" defer></script>
 <script src="js/main.js" defer></script>
+<script type="module" src="js/machines3d/index.js"></script>
 </body>
 </html>

@@ -104,13 +104,19 @@ if (!reduce && 'IntersectionObserver' in window) {
 const bar = document.getElementById('progress');
 const fab = document.getElementById('fab');
 const contact = document.getElementById('contact');
+const m3dSection = document.getElementById('machines3d');
 let ticking = false;
 function onScroll() {
   const h = document.documentElement.scrollHeight - window.innerHeight;
   if (bar) bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
   if (fab && contact) {
     const nearContact = contact.getBoundingClientRect().top < window.innerHeight * 0.6;
-    fab.classList.toggle('show', window.scrollY > 500 && !nearContact);
+    let over3d = false;
+    if (m3dSection) {
+      const r = m3dSection.getBoundingClientRect();
+      over3d = r.top < window.innerHeight && r.bottom > window.innerHeight - 140;
+    }
+    fab.classList.toggle('show', window.scrollY > 500 && !nearContact && !over3d);
   }
   ticking = false;
 }
